@@ -1,0 +1,45 @@
+{
+  "name": "sinhala-sub-generator",
+  "version": "1.0.0",
+  "description": "Desktop app to generate and burn Sinhala subtitles onto videos using Gemini",
+  "main": "src/main/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && electron-builder",
+    "electron": "wait-on tcp:5173 && cross-env NODE_ENV=development electron .",
+    "start": "concurrently -k \"npm run dev\" \"npm run electron\""
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "electron-store": "^8.2.0",
+    "ffmpeg-static": "^5.2.0",
+    "lucide-react": "^0.378.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.2.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.tharuka.subgenerator",
+    "mac": {
+      "category": "public.app-category.video"
+    },
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "extraResources": [
+      {
+        "from": "public/fonts",
+        "to": "fonts"
+      }
+    ]
+  }
+}
